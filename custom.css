@@ -12,7 +12,7 @@
   --form-text: #18343d;
   --form-muted: #71858b;
   --form-border: #dce7e9;
-  --form-surface: #ffffff;
+  --form-surface: rgba(255, 255, 255, 0.90);
   --form-radius: 12px;
   --form-shadow: 0 12px 36px rgba(13, 69, 82, 0.12);
 }
@@ -66,7 +66,9 @@ form,
   border-radius: var(--form-radius) !important;
 }
 
-/* ---------- سطح پشت فیلدها: سفید و بدون تصویر ---------- */
+/* ---------- سطح پشت فیلدها: سفید نیمه‌شفاف با محوشدگی ---------- */
+form,
+.wizard,
 .wizard-content,
 .form-container,
 .form-wrapper,
@@ -74,8 +76,10 @@ form,
 .card,
 #form-container,
 #registration-form {
-  background: #fff !important;
+  background: rgba(255, 255, 255, 0.90) !important;
   background-image: none !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
   box-shadow: var(--form-shadow) !important;
 }
 
@@ -90,7 +94,7 @@ form > .title {
   font-weight: 700 !important;
 }
 
-/* ---------- مخفی کردن مراحل و نوار پیشرفت ---------- */
+/* ---------- مراحل: نمایش کامل با رنگ خنثی یکسان ---------- */
 .steps,
 .steps-container,
 .step-indicator,
@@ -105,8 +109,33 @@ form > .title {
 .progress-step,
 ul.steps,
 ol.steps {
-  display: none !important;
-  visibility: hidden !important;
+  display: initial !important;
+  visibility: visible !important;
+  color: #71858b !important;
+  border-color: #8c9fa4 !important;
+  background-color: #edf1f2 !important;
+  box-shadow: none !important;
+}
+
+/* مرحله فعال و حالت‌های انتخاب‌شده دقیقاً همان رنگ خنثی را دارند. */
+.steps .active,
+.steps .current,
+.steps .selected,
+.step.active,
+.step.current,
+.step.selected,
+.step-indicator.active,
+.step-indicator.current,
+.wizard-step.active,
+.wizard-step.current,
+.progress-step.active,
+.progress-step.current,
+[aria-current="step"],
+[aria-selected="true"] {
+  color: #71858b !important;
+  border-color: #8c9fa4 !important;
+  background: #edf1f2 !important;
+  box-shadow: none !important;
 }
 
 /* ---------- برچسب فیلدها ---------- */
@@ -168,6 +197,23 @@ input[type="button"],
   cursor: pointer;
   box-shadow: 0 5px 14px rgba(8, 127, 155, .18) !important;
   transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+/* ظرف‌های رایج دکمه‌های مرحله بعد و ثبت را نیز وسط‌چین می‌کنیم. */
+.form-buttons,
+.wizard-buttons,
+.button-container,
+.actions,
+.form-actions,
+.wizard-actions,
+.button-row,
+.buttons,
+.actions-container {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  width: 100% !important;
 }
 
 /* والد رایج دکمه‌ها را وسط‌چین می‌کند */
