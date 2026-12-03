@@ -12,7 +12,7 @@
   --form-text: #18343d;
   --form-muted: #71858b;
   --form-border: #dce7e9;
-  --form-surface: rgba(255, 255, 255, 0.90);
+  --form-surface: #ffffff;
   --form-radius: 12px;
   --form-shadow: 0 12px 36px rgba(13, 69, 82, 0.12);
 }
@@ -66,9 +66,7 @@ form,
   border-radius: var(--form-radius) !important;
 }
 
-/* ---------- سطح پشت فیلدها: سفید نیمه‌شفاف با محوشدگی ---------- */
-form,
-.wizard,
+/* ---------- سطح پشت فیلدها: سفید و بدون تصویر ---------- */
 .wizard-content,
 .form-container,
 .form-wrapper,
@@ -78,8 +76,8 @@ form,
 #registration-form {
   background: rgba(255, 255, 255, 0.90) !important;
   background-image: none !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   box-shadow: var(--form-shadow) !important;
 }
 
@@ -94,7 +92,7 @@ form > .title {
   font-weight: 700 !important;
 }
 
-/* ---------- مراحل: نمایش کامل با رنگ خنثی یکسان ---------- */
+/* ---------- مراحل: نمایش ساده و یکدست خاکستری ---------- */
 .steps,
 .steps-container,
 .step-indicator,
@@ -109,33 +107,34 @@ form > .title {
 .progress-step,
 ul.steps,
 ol.steps {
-  display: initial !important;
+  display: flex !important;
   visibility: visible !important;
-  color: #71858b !important;
-  border-color: #8c9fa4 !important;
-  background-color: #edf1f2 !important;
+  color: #858b8e !important;
+  background: transparent !important;
+  border-color: #cfd4d6 !important;
   box-shadow: none !important;
+  filter: grayscale(1) !important;
 }
 
-/* مرحله فعال و حالت‌های انتخاب‌شده دقیقاً همان رنگ خنثی را دارند. */
+/* مرحله فعال نیز هیچ رنگ تأکیدی متفاوتی نداشته باشد. */
 .steps .active,
 .steps .current,
 .steps .selected,
 .step.active,
 .step.current,
 .step.selected,
-.step-indicator.active,
-.step-indicator.current,
 .wizard-step.active,
 .wizard-step.current,
+.wizard-step.selected,
 .progress-step.active,
 .progress-step.current,
-[aria-current="step"],
-[aria-selected="true"] {
-  color: #71858b !important;
-  border-color: #8c9fa4 !important;
-  background: #edf1f2 !important;
+.progress-step.selected,
+[aria-current="step"] {
+  color: #858b8e !important;
+  background: #e6e8e9 !important;
+  border-color: #cfd4d6 !important;
   box-shadow: none !important;
+  filter: grayscale(1) !important;
 }
 
 /* ---------- برچسب فیلدها ---------- */
@@ -197,23 +196,6 @@ input[type="button"],
   cursor: pointer;
   box-shadow: 0 5px 14px rgba(8, 127, 155, .18) !important;
   transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
-}
-
-/* ظرف‌های رایج دکمه‌های مرحله بعد و ثبت را نیز وسط‌چین می‌کنیم. */
-.form-buttons,
-.wizard-buttons,
-.button-container,
-.actions,
-.form-actions,
-.wizard-actions,
-.button-row,
-.buttons,
-.actions-container {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  text-align: center !important;
-  width: 100% !important;
 }
 
 /* والد رایج دکمه‌ها را وسط‌چین می‌کند */
@@ -311,4 +293,54 @@ input[type="radio"] {
   .button {
     max-width: calc(100% - 24px);
   }
+}
+
+
+/* ---------- وسط‌چین‌کردن ظرف دکمه‌ها ---------- */
+.form-actions,
+.form-buttons,
+.form-navigation,
+.wizard-actions,
+.wizard-navigation,
+.button-container,
+.buttons-container,
+.action-buttons,
+.actions,
+.btn-group,
+.button-group,
+.navigation-buttons,
+.pagination,
+form .form-group:has(> button),
+form .form-group:has(> input[type="submit"]),
+form .form-group:has(> .btn),
+form .form-group:has(> .button) {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+
+/* دکمه‌های داخل ظرف‌های عملیاتی بدون اتکا به margin والد وسط‌چین می‌شوند. */
+.form-actions button,
+.form-actions input[type="submit"],
+.form-actions .btn,
+.form-actions .button,
+.form-buttons button,
+.form-buttons input[type="submit"],
+.form-buttons .btn,
+.form-buttons .button,
+.form-navigation button,
+.wizard-actions button,
+.wizard-navigation button,
+.button-container button,
+.buttons-container button,
+.action-buttons button,
+.actions button,
+.btn-group button,
+.button-group button,
+.navigation-buttons button {
+  margin-left: auto !important;
+  margin-right: auto !important;
 }
