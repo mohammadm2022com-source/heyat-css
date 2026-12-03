@@ -30,18 +30,18 @@ body {
 /* ---------- پس‌زمینه ---------- */
 /* پس‌زمینه فعلی سامانه حفظ می‌شود.
    اگر خواستید تصویر دیگری استفاده کنید، آدرس مستقیم تصویر را در خط زیر قرار دهید
-   و این بخش را از حالت کامنت خارج کنید:
+   و این بخش را از حالت کامنت خارج کنید: */
 
 body {
   background-image:
     linear-gradient(rgba(5, 65, 82, .18), rgba(5, 65, 82, .18)),
-    url("PASTE_BACKGROUND_IMAGE_URL_HERE") !important;
+    url("https://formafzar.com/panel/file?type=picture&thumb=&v=3&mode=filemanager&file=%7eDB3gfQUls%2btqeRzA4InYIMOdivKsS3IkvT%2f4dlGsn6RtYfZx97oG6W7%2fe2Ukg953TRiAilTQSkjMZ%2fftiV%2bTbE3SBbjj8G40t7kCJ6I0oZmUM3Pxck%2fxEMsKG1hudpwF") !important;
   background-size: cover !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
-*/
+
 
 /* ---------- کارت اصلی فرم ---------- */
 form,
