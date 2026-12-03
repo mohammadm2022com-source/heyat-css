@@ -1,0 +1,210 @@
+/*
+  قالب اختصاصی فرم فارسی
+  پالت: آبی نفتی + فیروزه‌ای
+  نکته: این فایل فقط ظاهر را تغییر می‌دهد و ساختار/عملکرد فرم را دست‌کاری نمی‌کند.
+*/
+
+/* ---------- تنظیمات اصلی ---------- */
+:root {
+  --form-primary: #087f9b;
+  --form-primary-dark: #075d73;
+  --form-accent: #16b6d2;
+  --form-text: #18343d;
+  --form-muted: #71858b;
+  --form-border: #dce7e9;
+  --form-surface: #ffffff;
+  --form-page: #f2f7f8;
+  --form-radius: 12px;
+  --form-shadow: 0 12px 36px rgba(13, 69, 82, 0.12);
+}
+
+/* فونت‌های نصب‌شده روی دستگاه؛ در صورت بارگذاری فونت اختصاصی، نام آن را اول فهرست قرار دهید. */
+html, body, input, select, textarea, button {
+  font-family: Vazirmatn, IRANSans, "Segoe UI", Tahoma, sans-serif !important;
+}
+
+body {
+  color: var(--form-text);
+}
+
+/* ---------- پس‌زمینه ---------- */
+/* پس‌زمینه فعلی سامانه حفظ می‌شود.
+   اگر خواستید تصویر دیگری استفاده کنید، آدرس مستقیم تصویر را در خط زیر قرار دهید
+   و این بخش را از حالت کامنت خارج کنید:
+
+body {
+  background-image:
+    linear-gradient(rgba(5, 65, 82, .18), rgba(5, 65, 82, .18)),
+    url("PASTE_BACKGROUND_IMAGE_URL_HERE") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+*/
+
+/* ---------- کارت اصلی فرم ---------- */
+form,
+.form-container,
+.form-wrapper,
+.wizard,
+.wizard-content,
+.panel,
+.card {
+  border-radius: var(--form-radius);
+}
+
+/* کارت سفید مرکزی؛ انتخابگرها عمداً عمومی‌اند تا با قالب‌های رایج سازگار باشند. */
+.wizard-content,
+.form-container,
+.form-wrapper,
+.panel,
+.card {
+  background-color: var(--form-surface);
+  box-shadow: var(--form-shadow);
+}
+
+/* ---------- عنوان‌ها و متن‌ها ---------- */
+h1, h2, h3, h4,
+.form-title,
+.page-title,
+label {
+  color: var(--form-text);
+  font-weight: 600;
+}
+
+label {
+  line-height: 1.9;
+}
+
+/* ---------- فیلدهای ورودی ---------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+select,
+textarea {
+  min-height: 46px;
+  box-sizing: border-box;
+  color: var(--form-text) !important;
+  background-color: #fff !important;
+  border: 1px solid var(--form-border) !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  outline: none;
+  box-shadow: 0 1px 2px rgba(15, 55, 65, .03);
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--form-accent) !important;
+  box-shadow: 0 0 0 3px rgba(22, 182, 210, .13) !important;
+}
+
+/* متن راهنما و placeholder */
+input::placeholder,
+textarea::placeholder {
+  color: #9aabad !important;
+  opacity: 1;
+}
+
+/* ---------- دکمه‌ها ---------- */
+button,
+input[type="submit"],
+input[type="button"],
+.btn,
+.button {
+  border: 0 !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, var(--form-primary), var(--form-accent)) !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  padding: 12px 24px !important;
+  min-height: 46px;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(8, 127, 155, .18);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.btn:hover,
+.button:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(8, 127, 155, .23);
+}
+
+/* ---------- مراحل فرم ---------- */
+.step,
+.steps li,
+.wizard-step,
+.progress-step {
+  font-weight: 600;
+}
+
+.step.active,
+.steps li.active,
+.wizard-step.active,
+.progress-step.active {
+  color: var(--form-primary) !important;
+}
+
+/* نوار پیشرفت رایج */
+.progress-bar,
+.progress > span {
+  background-color: var(--form-accent) !important;
+}
+
+/* ---------- چک‌باکس و گزینه‌ها ---------- */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--form-primary);
+}
+
+/* ---------- پیام‌ها ---------- */
+.error,
+.validation-error,
+.field-validation-error {
+  color: #c0392b !important;
+  font-size: .9em;
+}
+
+.success,
+.validation-success {
+  color: #16835d !important;
+}
+
+/* ---------- موبایل ---------- */
+@media (max-width: 768px) {
+  .wizard-content,
+  .form-container,
+  .form-wrapper,
+  .panel,
+  .card {
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(13, 69, 82, .10);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+  select,
+  textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+  }
+
+  button,
+  input[type="submit"],
+  input[type="button"],
+  .btn,
+  .button {
+    max-width: 100%;
+  }
+}
