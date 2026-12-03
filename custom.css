@@ -1,7 +1,7 @@
 /*
   قالب اختصاصی فرم فارسی
   پالت: آبی نفتی + فیروزه‌ای
-  نکته: این فایل فقط ظاهر را تغییر می‌دهد و ساختار/عملکرد فرم را دست‌کاری نمی‌کند.
+  این فایل فقط ظاهر فرم را تغییر می‌دهد.
 */
 
 /* ---------- تنظیمات اصلی ---------- */
@@ -13,72 +13,111 @@
   --form-muted: #71858b;
   --form-border: #dce7e9;
   --form-surface: #ffffff;
-  --form-page: #f2f7f8;
   --form-radius: 12px;
   --form-shadow: 0 12px 36px rgba(13, 69, 82, 0.12);
 }
 
-/* فونت‌های نصب‌شده روی دستگاه؛ در صورت بارگذاری فونت اختصاصی، نام آن را اول فهرست قرار دهید. */
+/* ---------- فونت ---------- */
 html, body, input, select, textarea, button {
   font-family: Vazirmatn, IRANSans, "Segoe UI", Tahoma, sans-serif !important;
 }
 
-body {
-  color: var(--form-text);
+html, body {
+  min-height: 100%;
 }
 
-/* ---------- پس‌زمینه ---------- */
-/* پس‌زمینه فعلی سامانه حفظ می‌شود.
-   اگر خواستید تصویر دیگری استفاده کنید، آدرس مستقیم تصویر را در خط زیر قرار دهید
-   و این بخش را از حالت کامنت خارج کنید: */
-
 body {
+  color: var(--form-text) !important;
+  margin: 0;
+  /*
+    همان تصویر پس‌زمینه خودت حفظ شده است.
+    برای جلوگیری از حالت زوم و برش، تصویر به اندازه صفحه کشیده می‌شود.
+    اگر نسبت تصویر با صفحه متفاوت باشد ممکن است کمی تغییر تناسب داشته باشد.
+  */
+  background-color: #d9edf0 !important;
   background-image:
-    linear-gradient(rgba(5, 65, 82, .18), rgba(5, 65, 82, .18)),
+    linear-gradient(rgba(5, 65, 82, .12), rgba(5, 65, 82, .12)),
     url("https://formafzar.com/panel/file?type=picture&thumb=&v=3&mode=filemanager&file=%7eDB3gfQUls%2btqeRzA4InYIMOdivKsS3IkvT%2f4dlGsn6RtYfZx97oG6W7%2fe2Ukg953TRiAilTQSkjMZ%2fftiV%2bTbE3SBbjj8G40t7kCJ6I0oZmUM3Pxck%2fxEMsKG1hudpwF") !important;
-  background-size: cover !important;
+  background-size: 100% 100% !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
 
-
-/* ---------- کارت اصلی فرم ---------- */
+/* ---------- کادر اصلی فرم: محدود و وسط‌چین ---------- */
+/*
+  عرض کادر فرم در نمایشگر بزرگ حداکثر 1180px است.
+  در موبایل، کادر با فاصله کم از لبه‌های صفحه نمایش داده می‌شود.
+*/
 form,
-.form-container,
-.form-wrapper,
 .wizard,
 .wizard-content,
+.form-container,
+.form-wrapper,
 .panel,
-.card {
-  border-radius: var(--form-radius);
+.card,
+#form-container,
+#registration-form {
+  box-sizing: border-box !important;
+  max-width: 1180px !important;
+  width: calc(100% - 40px) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  border-radius: var(--form-radius) !important;
 }
 
-/* کارت سفید مرکزی؛ انتخابگرها عمداً عمومی‌اند تا با قالب‌های رایج سازگار باشند. */
+/* ---------- سطح پشت فیلدها: سفید و بدون تصویر ---------- */
 .wizard-content,
 .form-container,
 .form-wrapper,
 .panel,
-.card {
-  background-color: var(--form-surface);
-  box-shadow: var(--form-shadow);
+.card,
+#form-container,
+#registration-form {
+  background: #fff !important;
+  background-image: none !important;
+  box-shadow: var(--form-shadow) !important;
 }
 
-/* ---------- عنوان‌ها و متن‌ها ---------- */
+/* ---------- عنوان فرم: وسط‌چین ---------- */
 h1, h2, h3, h4,
 .form-title,
 .page-title,
-label {
-  color: var(--form-text);
-  font-weight: 600;
+.wizard-title,
+form > .title {
+  text-align: center !important;
+  color: var(--form-text) !important;
+  font-weight: 700 !important;
 }
 
+/* ---------- مخفی کردن مراحل و نوار پیشرفت ---------- */
+.steps,
+.steps-container,
+.step-indicator,
+.step-indicators,
+.wizard-steps,
+.wizard-progress,
+.progress-steps,
+.progress-bar,
+.step,
+.steps li,
+.wizard-step,
+.progress-step,
+ul.steps,
+ol.steps {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* ---------- برچسب فیلدها ---------- */
 label {
+  color: var(--form-text) !important;
+  font-weight: 600 !important;
   line-height: 1.9;
 }
 
 /* ---------- فیلدهای ورودی ---------- */
-input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
 select,
 textarea {
   min-height: 46px;
@@ -89,7 +128,7 @@ textarea {
   border-radius: 8px !important;
   padding: 10px 12px !important;
   outline: none;
-  box-shadow: 0 1px 2px rgba(15, 55, 65, .03);
+  box-shadow: 0 1px 2px rgba(15, 55, 65, .03) !important;
   transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
 }
 
@@ -105,14 +144,14 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(22, 182, 210, .13) !important;
 }
 
-/* متن راهنما و placeholder */
 input::placeholder,
 textarea::placeholder {
   color: #9aabad !important;
   opacity: 1;
 }
 
-/* ---------- دکمه‌ها ---------- */
+/* ---------- دکمه مرحله بعد: وسط‌چین ---------- */
+/* فقط دکمه‌های عملیاتی وسط‌چین می‌شوند؛ ورودی‌های دیگر تحت تأثیر نیستند. */
 button,
 input[type="submit"],
 input[type="button"],
@@ -124,11 +163,21 @@ input[type="button"],
   color: #fff !important;
   font-family: inherit !important;
   font-weight: 700 !important;
-  padding: 12px 24px !important;
+  padding: 12px 28px !important;
   min-height: 46px;
   cursor: pointer;
-  box-shadow: 0 5px 14px rgba(8, 127, 155, .18);
+  box-shadow: 0 5px 14px rgba(8, 127, 155, .18) !important;
   transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+/* والد رایج دکمه‌ها را وسط‌چین می‌کند */
+button,
+input[type="submit"],
+input[type="button"],
+.btn,
+.button {
+  display: block !important;
+  margin: 24px auto 0 !important;
 }
 
 button:hover,
@@ -138,37 +187,16 @@ input[type="button"]:hover,
 .button:hover {
   filter: brightness(1.04);
   transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(8, 127, 155, .23);
+  box-shadow: 0 8px 18px rgba(8, 127, 155, .23) !important;
 }
 
-/* ---------- مراحل فرم ---------- */
-.step,
-.steps li,
-.wizard-step,
-.progress-step {
-  font-weight: 600;
-}
-
-.step.active,
-.steps li.active,
-.wizard-step.active,
-.progress-step.active {
-  color: var(--form-primary) !important;
-}
-
-/* نوار پیشرفت رایج */
-.progress-bar,
-.progress > span {
-  background-color: var(--form-accent) !important;
-}
-
-/* ---------- چک‌باکس و گزینه‌ها ---------- */
+/* ---------- چک‌باکس و رادیو ---------- */
 input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--form-primary);
 }
 
-/* ---------- پیام‌ها ---------- */
+/* ---------- پیام‌های اعتبارسنجی ---------- */
 .error,
 .validation-error,
 .field-validation-error {
@@ -181,18 +209,48 @@ input[type="radio"] {
   color: #16835d !important;
 }
 
-/* ---------- موبایل ---------- */
-@media (max-width: 768px) {
+/* ---------- نمایشگرهای متوسط ---------- */
+@media (max-width: 1100px) {
+  form,
+  .wizard,
   .wizard-content,
   .form-container,
   .form-wrapper,
   .panel,
-  .card {
-    border-radius: 10px;
-    box-shadow: 0 6px 22px rgba(13, 69, 82, .10);
+  .card,
+  #form-container,
+  #registration-form {
+    max-width: calc(100% - 32px) !important;
+  }
+}
+
+/* ---------- موبایل ---------- */
+@media (max-width: 768px) {
+  body {
+    /*
+      در موبایل پس‌زمینه همراه صفحه حرکت می‌کند تا مشکل زوم/برش
+      ناشی از background-attachment: fixed کمتر شود.
+    */
+    background-attachment: scroll !important;
+    background-size: cover !important;
+    background-position: center top !important;
   }
 
-  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+  form,
+  .wizard,
+  .wizard-content,
+  .form-container,
+  .form-wrapper,
+  .panel,
+  .card,
+  #form-container,
+  #registration-form {
+    width: calc(100% - 20px) !important;
+    max-width: none !important;
+    border-radius: 10px !important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
   select,
   textarea {
     width: 100%;
@@ -205,6 +263,6 @@ input[type="radio"] {
   input[type="button"],
   .btn,
   .button {
-    max-width: 100%;
+    max-width: calc(100% - 24px);
   }
 }
