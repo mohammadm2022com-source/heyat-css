@@ -92,7 +92,7 @@ form > .title {
   font-weight: 700 !important;
 }
 
-/* ---------- مراحل: نمایش ساده و یکدست خاکستری ---------- */
+/* ---------- حذف کامل نوار مراحل فرم ---------- */
 .steps,
 .steps-container,
 .step-indicator,
@@ -106,35 +106,36 @@ form > .title {
 .wizard-step,
 .progress-step,
 ul.steps,
-ol.steps {
-  display: flex !important;
-  visibility: visible !important;
-  color: #858b8e !important;
-  background: transparent !important;
-  border-color: #cfd4d6 !important;
-  box-shadow: none !important;
-  filter: grayscale(1) !important;
+ol.steps,
+.stepper,
+.stepper-container,
+.wizard-header .steps,
+.wizard-header .progress,
+form .steps,
+form .wizard-steps,
+form .step-indicator,
+form .progress-steps {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
 }
 
-/* مرحله فعال نیز هیچ رنگ تأکیدی متفاوتی نداشته باشد. */
-.steps .active,
-.steps .current,
-.steps .selected,
-.step.active,
-.step.current,
-.step.selected,
-.wizard-step.active,
-.wizard-step.current,
-.wizard-step.selected,
-.progress-step.active,
-.progress-step.current,
-.progress-step.selected,
-[aria-current="step"] {
-  color: #858b8e !important;
-  background: #e6e8e9 !important;
-  border-color: #cfd4d6 !important;
-  box-shadow: none !important;
-  filter: grayscale(1) !important;
+.steps::before,
+.steps::after,
+.wizard-steps::before,
+.wizard-steps::after,
+.step-indicator::before,
+.step-indicator::after,
+.progress-steps::before,
+.progress-steps::after {
+  display: none !important;
+  content: none !important;
 }
 
 /* ---------- برچسب فیلدها ---------- */
@@ -343,4 +344,42 @@ form .form-group:has(> .button) {
 .navigation-buttons button {
   margin-left: auto !important;
   margin-right: auto !important;
+}
+
+
+/* ---------- شفافیت پنل اصلی فرم ---------- */
+.wizard,
+.wizard-content,
+.wizard-body,
+.wizard-panel,
+.form-container,
+.form-wrapper,
+.form-content,
+.registration-form,
+.panel,
+.card,
+#form-container,
+#registration-form,
+form {
+  background-color: rgba(255, 255, 255, 0.90) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.wizard-content,
+.wizard-body,
+.form-content,
+.form-container,
+.form-wrapper,
+#form-container,
+#registration-form {
+  background: rgba(255, 255, 255, 0.90) !important;
+}
+
+/* فیلدها سفید و خوانا باقی بمانند. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+select,
+textarea {
+  background-color: #fff !important;
 }
