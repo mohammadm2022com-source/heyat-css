@@ -531,3 +531,41 @@ form .progress-steps,
   display: none !important;
 }
 
+/* وسط‌چین کردن ظرف دکمه‌های فرم */
+.ravesh-form-builder.frm-footer .form-design-page-footer-content {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    text-align: center !important;
+    gap: 12px !important;
+}
+
+/* تنظیم خود دکمه‌ها */
+.ravesh-form-builder.frm-footer button.ravesh-button {
+    display: inline-flex !important;
+    float: none !important;
+    position: relative !important;
+    margin: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+.ravesh-form-main-container,
+.ravesh-form-builder {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+/* حذف کامل نوار مراحل */
+.ravesh-form-builder .form-design-page-step,
+.ravesh-form-builder .number-wizard,
+.ravesh-form-builder .box-wizard,
+.ravesh-form-builder .title-wizard {
+    display: none !important;
+}
+
+/* حذف فضای اشغال‌شده توسط نوار مراحل */
+.ravesh-form-builder.frm-header {
+    display: none !important;
+}
