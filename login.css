@@ -1,0 +1,63 @@
+/* موبایل: ویدیو بالا، کارت پایین */
+.form-design-section-content {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* عرض هر دو بخش در موبایل */
+.form-design-section-content > .form-design-field.form-field-multimedia,
+.form-design-section-content > .form-design-field.form-field-label {
+  width: 100% !important;
+  max-width: 520px !important;
+  margin: 0 auto 16px !important;
+  box-sizing: border-box !important;
+}
+
+/* دسکتاپ: کارت در چپ، ویدیو در راست */
+@media screen and (min-width: 900px) {
+  .form-design-section-content {
+    display: grid !important;
+    grid-template-columns: minmax(360px, 520px) minmax(420px, 620px) !important;
+    grid-template-areas: "card video" !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 32px !important;
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 30px 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  .form-design-section-content > .form-design-field.form-field-label {
+    grid-area: card !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 0 !important;
+  }
+
+  .form-design-section-content > .form-design-field.form-field-multimedia {
+    grid-area: video !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    margin: 0 !important;
+    justify-self: stretch !important;
+    overflow: hidden !important;
+    border-radius: 28px !important;
+  }
+
+  .form-design-section-content > .form-design-field.form-field-multimedia iframe {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .custom-form-container {
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 0 !important;
+  }
+}
