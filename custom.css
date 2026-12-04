@@ -383,3 +383,151 @@ select,
 textarea {
   background-color: #fff !important;
 }
+
+
+/* ==========================================================
+   نسخه پنجم: پنل بی‌رنگ + دکمه وسط‌چین + حذف نوار مراحل
+   ========================================================== */
+
+/* 1) پنل‌ها بی‌رنگ و کاملاً بدون لایه سفید باشند.
+   فیلدهای ورودی همچنان سفید و خوانا می‌مانند. */
+.wizard,
+.wizard-content,
+.wizard-body,
+.wizard-panel,
+.form-container,
+.form-wrapper,
+.form-content,
+.registration-form,
+.panel,
+.card,
+#form-container,
+#registration-form,
+form,
+form > div {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* خود ورودی‌ها سفید باقی بمانند تا روی پس‌زمینه خوانا باشند. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+select,
+textarea {
+  background: #fff !important;
+}
+
+/* 2) وسط‌چین‌کردن دکمه با تنظیم خود دکمه و والدهای رایج */
+button,
+input[type="submit"],
+input[type="button"],
+.btn,
+.button,
+button[type="submit"],
+a.btn,
+a.button {
+  display: block !important;
+  float: none !important;
+  margin: 24px auto 0 !important;
+}
+
+/* هر ظرفی که مستقیماً دکمه عملیاتی دارد، وسط‌چین شود. */
+div:has(> button),
+div:has(> input[type="submit"]),
+div:has(> input[type="button"]),
+div:has(> .btn),
+div:has(> .button),
+div:has(> a.btn),
+div:has(> a.button) {
+  justify-content: center !important;
+  justify-items: center !important;
+  text-align: center !important;
+}
+
+/* ظرف‌های دکمه در حالت flex یا grid */
+.form-actions,
+.form-buttons,
+.form-navigation,
+.wizard-actions,
+.wizard-navigation,
+.button-container,
+.buttons-container,
+.action-buttons,
+.actions,
+.btn-group,
+.button-group,
+.navigation-buttons,
+.pagination,
+[class*="button"],
+[class*="action"],
+[class*="navigation"] {
+  justify-content: center !important;
+  justify-items: center !important;
+  text-align: center !important;
+}
+
+/* 3) پنهان‌کردن نوار مراحل و فضای رزروشده آن.
+   شامل نام‌های متداول stepper/progress و نوارهای مرحله‌ای است. */
+.steps,
+.steps-container,
+.step-indicator,
+.step-indicators,
+.wizard-steps,
+.wizard-progress,
+.progress-steps,
+.progress-bar,
+.step,
+.steps li,
+.wizard-step,
+.progress-step,
+ul.steps,
+ol.steps,
+.stepper,
+.stepper-container,
+.stepper-wrapper,
+.progress,
+.progress-wrapper,
+.progress-container,
+.wizard-header .steps,
+.wizard-header .progress,
+form .steps,
+form .wizard-steps,
+form .step-indicator,
+form .progress-steps,
+[class*="stepper"],
+[class*="step-indicator"],
+[class*="wizard-step"],
+[class*="progress-step"],
+[class*="steps-container"],
+[class*="wizard-progress"] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+
+/* حذف خط‌ها و شماره‌هایی که با pseudo-element ساخته شده‌اند. */
+.steps::before,
+.steps::after,
+.wizard-steps::before,
+.wizard-steps::after,
+.step-indicator::before,
+.step-indicator::after,
+.progress-steps::before,
+.progress-steps::after,
+.stepper::before,
+.stepper::after,
+.progress::before,
+.progress::after {
+  content: none !important;
+  display: none !important;
+}
+
